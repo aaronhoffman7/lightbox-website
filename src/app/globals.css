@@ -313,6 +313,11 @@ p {
   background-repeat: no-repeat;
 }
 
+.photo-break--green-roof .photo-break__bg {
+  background-image: url("/photos/greenroof3.webp");
+  background-position: center 60%;
+}
+
 .photo-break::before {
   content: "";
   position: absolute;

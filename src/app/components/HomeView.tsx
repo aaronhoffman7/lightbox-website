@@ -6,27 +6,46 @@ import Image from "next/image";
 const SERVICE_SIZES = "(max-width: 600px) 100vw, (max-width: 768px) 50vw, (max-width: 1100px) 33vw, 20vw";
 const PROJECT_SIZES = "(max-width: 600px) 100vw, 30vw";
 
-export default function HomeView() {
-  // visibility state for photo-break button
-  const [showButton, setShowButton] = useState(false);
+// popup forms opened from the photo-break buttons
+const MODALS = {
+  battery: {
+    title: "Request a site assessment or intro call",
+    inquiry: "Massachusetts battery incentive",
+    siteAddressRequired: false,
+  },
+  greenRoof: {
+    title: "Request a quote and site walk",
+    inquiry: "Green roof maintenance quote and site walk",
+    siteAddressRequired: true,
+  },
+} as const;
 
-  // modal state for site assessment popup
-  const [showModal, setShowModal] = useState(false);
-  const openModal = () => setShowModal(true);
-  const closeModal = () => setShowModal(false);
+type ModalKind = keyof typeof MODALS;
+
+export default function HomeView() {
+  // id of the photo-break whose button is showing (the one under the viewport center)
+  const [visibleBreak, setVisibleBreak] = useState<string | null>(null);
+
+  // which popup form is open
+  const [activeModal, setActiveModal] = useState<ModalKind | null>(null);
+  const closeModal = () => setActiveModal(null);
+  const modal = activeModal ? MODALS[activeModal] : null;
 
   // prevent rapid/bot resubmission
   const [contactSubmitting, setContactSubmitting] = useState(false);
   const [modalSubmitting, setModalSubmitting] = useState(false);
 
   useEffect(() => {
-    const section = document.getElementById("photo-break");
-    if (!section) return;
+    const sections = Array.from(document.querySelectorAll<HTMLElement>(".photo-break"));
+    if (!sections.length) return;
 
-    const isCenterInside = () => {
-      const r = section.getBoundingClientRect();
+    const centeredBreak = () => {
       const midY = window.innerHeight / 2;
-      return r.top <= midY && r.bottom >= midY;
+      const hit = sections.find((section) => {
+        const r = section.getBoundingClientRect();
+        return r.top <= midY && r.bottom >= midY;
+      });
+      return hit?.id ?? null;
     };
 
     let ticking = false;
@@ -34,7 +53,7 @@ export default function HomeView() {
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(() => {
-        setShowButton(isCenterInside());
+        setVisibleBreak(centeredBreak());
         ticking = false;
       });
     };
@@ -63,6 +82,12 @@ export default function HomeView() {
           poster="/videos/droneWebsite-poster.jpg"
           className="video-background"
         >
+          {/* crisp 1080p AV1 for larger screens; browsers without AV1 and phones get the 720p files */}
+          <source
+            src="/videos/droneWebsite-1080.av1.mp4"
+            type='video/mp4; codecs="av01.0.08M.08"'
+            media="(min-width: 768px)"
+          />
           <source src="/videos/droneWebsite-small.webm" type="video/webm" />
           <source src="/videos/droneWebsite-small.mp4" type="video/mp4" />
         </video>
@@ -141,11 +166,11 @@ export default function HomeView() {
           <div className="photo-break__bg" />
         </div>
         <div className="photo-break__sticky">
-          <div className={`photo-break__overlay ${showButton ? "visible" : ""}`}>
+          <div className={`photo-break__overlay ${visibleBreak === "photo-break" ? "visible" : ""}`}>
             <button
               type="button"
               className="photo-break__button"
-              onClick={openModal}
+              onClick={() => setActiveModal("battery")}
             >
               <span className="photo-break__button-header">
                 Massachusetts Property Owners
@@ -178,6 +203,31 @@ export default function HomeView() {
           </div>
           <div className="about-image">
             <Image src="/photos/greenroof.jpg" alt="Green roofs in DC: vegetated roof and rooftop solar panels on a Washington, DC building" width={562} height={1000} sizes={"(max-width: 900px) 100vw, 30vw"} />
+          </div>
+        </div>
+      </section>
+
+      {/* PHOTO BREAK — Green Roof Maintenance */}
+      <section
+        id="green-roof-break"
+        className="photo-break photo-break--green-roof"
+        aria-label="Green roof maintenance visual"
+      >
+        <div className="photo-break__bg-clip" aria-hidden="true">
+          <div className="photo-break__bg" />
+        </div>
+        <div className="photo-break__sticky">
+          <div className={`photo-break__overlay ${visibleBreak === "green-roof-break" ? "visible" : ""}`}>
+            <button
+              type="button"
+              className="photo-break__button"
+              onClick={() => setActiveModal("greenRoof")}
+            >
+              <span className="photo-break__button-header">Green Roof Maintenance</span>
+              <span className="photo-break__button-sub">
+                Request a quote and site walk for your green roof
+              </span>
+            </button>
           </div>
         </div>
       </section>
@@ -323,8 +373,8 @@ export default function HomeView() {
         </div>
       </section>
 
-      {/* MODAL: Request a site assessment or meeting */}
-      {showModal && (
+      {/* MODAL: popup form for the active photo-break */}
+      {modal && (
         <div className="modal-overlay" onClick={closeModal}>
           <div
             className="modal-box"
@@ -333,7 +383,7 @@ export default function HomeView() {
             <button className="modal-close" onClick={closeModal} type="button">
               ×
             </button>
-            <h2>Request a site assessment or intro call</h2>
+            <h2>{modal.title}</h2>
             <form
               action="https://formspree.io/f/xgvdozdg"
               method="POST"
@@ -342,6 +392,8 @@ export default function HomeView() {
             >
               {/* honeypot — bots fill this, Formspree discards the submission */}
               <input type="text" name="_gotcha" style={{ display: "none" }} tabIndex={-1} autoComplete="off" />
+              <input type="hidden" name="inquiry" value={modal.inquiry} />
+              <input type="hidden" name="_subject" value={`Website inquiry: ${modal.inquiry}`} />
 
               <label>Name</label>
               <input type="text" name="name" required maxLength={100} />
@@ -352,8 +404,13 @@ export default function HomeView() {
               <label>Phone (optional)</label>
               <input type="text" name="phone" maxLength={20} />
 
-              <label>Site Address (optional)</label>
-              <input type="text" name="site_address" maxLength={200} />
+              <label>Site Address{modal.siteAddressRequired ? "" : " (optional)"}</label>
+              <input
+                type="text"
+                name="site_address"
+                required={modal.siteAddressRequired}
+                maxLength={200}
+              />
 
               <label>Message</label>
               <textarea name="message" rows={4} required maxLength={2000}></textarea>
