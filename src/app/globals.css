@@ -7,8 +7,10 @@
   --rdPurpleThree: #8712c6;
   --rdButtonColor: #ff0077;
 
-  --headerFont: 'Avenir ', sans-serif;
-  --bodyFont: 'Avenir', sans-serif;
+  /* --font-fallback comes from next/font in layout.tsx; the inner fallback keeps
+     this valid where the layout isn't rendered (e.g. Preview.js) */
+  --headerFont: 'Avenir', var(--font-fallback, sans-serif), sans-serif;
+  --bodyFont: 'Avenir', var(--font-fallback, sans-serif), sans-serif;
 }
 
 * {
@@ -138,7 +140,7 @@ body {
 }
 
 .header-nav a {
-  font-family: 'Avenir', sans-serif;
+  font-family: var(--bodyFont);
   font-size: 1.6rem;
   color: #000;
   text-decoration: none;
@@ -287,15 +289,28 @@ p {
   right: 50%;
   margin-left: -50vw;
   margin-right: -50vw;
-  background-image: url("/photos/batteries1.jpg");
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
   overflow: hidden;
-  background-repeat: no-repeat;
   padding-left: 0;
   padding-right: 0;
   border-bottom: none;
+}
+
+/* Fixed layer clipped to the section — parallax without background-attachment repaints */
+.photo-break__bg-clip {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  clip-path: inset(0);
+  pointer-events: none;
+}
+
+.photo-break__bg {
+  position: fixed;
+  inset: 0;
+  background-image: url("/photos/batteries1.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .photo-break::before {
@@ -450,6 +465,7 @@ p {
 
 .project-block img {
   width: 30%;
+  height: auto;
   object-fit: cover;
   border-radius: 10px;
 }
@@ -828,7 +844,10 @@ footer {
   /* Photo break */
   .photo-break {
     height: 40vh;
-    background-attachment: scroll;
+  }
+
+  .photo-break__bg {
+    position: absolute;
   }
 
   /* Contact */

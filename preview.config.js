@@ -1,11 +1,11 @@
-import { defineConfig } from "@previewjs/config";
-import { fileURLToPath } from "url";
-import { dirname, resolve } from "path";
+// CommonJS on purpose: an ESM (.mjs) config makes Vite write a temp copy into
+// node_modules/.vite-temp, which Preview.js sees as a dependency change and
+// restarts in an endless loop.
+/* eslint-disable @typescript-eslint/no-require-imports */
+const { defineConfig } = require("@previewjs/config");
+const { resolve } = require("path");
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-export default defineConfig({
+module.exports = defineConfig({
   wrapper: { path: "__previewjs__/Wrapper.tsx", componentName: "Wrapper" },
   vite: {
     resolve: {

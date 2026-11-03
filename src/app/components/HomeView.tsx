@@ -1,23 +1,12 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { usePageTitle } from "../context/PageTitleContext";
+import { useEffect, useState } from "react";
+import Image from "next/image";
+
+const SERVICE_SIZES = "(max-width: 600px) 100vw, (max-width: 768px) 50vw, (max-width: 1100px) 33vw, 20vw";
+const PROJECT_SIZES = "(max-width: 600px) 100vw, 30vw";
 
 export default function HomeView() {
-  // may be absent in Preview, so treat as optional
-  let setTitle: ((t: string) => void) | undefined;
-
-  try {
-    const [, _setTitle] = usePageTitle();
-    setTitle = _setTitle;
-  } catch {
-    // running outside provider (e.g. in Preview) — ignore
-  }
-
-  useEffect(() => {
-    if (setTitle) setTitle("Home");
-  }, [setTitle]);
-
   // visibility state for photo-break button
   const [showButton, setShowButton] = useState(false);
 
@@ -51,7 +40,7 @@ export default function HomeView() {
     };
 
     // initial + listeners
-    setShowButton(isCenterInside());
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
 
@@ -62,7 +51,7 @@ export default function HomeView() {
   }, []);
 
   return (
-    <main>
+    <>
       {/* VIDEO BACKGROUND FIXED */}
       <section className="video-header">
         <video
@@ -90,7 +79,7 @@ export default function HomeView() {
             <h2>SERVICES</h2>
             <div className="services-grid">
               <div className="service-card">
-                <img src="/photos/banneker.jpg" alt="Solar Energy" />
+                <Image src="/photos/banneker.jpg" alt="Rooftop solar PV array on a school building" width={1600} height={1200} sizes={SERVICE_SIZES} />
                 <h3>Solar, Battery Storage & EV Infrastructure</h3>
                 <p>
                   We design and deliver integrated clean energy systems that
@@ -101,7 +90,7 @@ export default function HomeView() {
               </div>
 
               <div className="service-card">
-                <img src="/photos/batteries3.jpg" alt="Optimization" />
+                <Image src="/photos/batteries3.jpg" alt="Battery energy storage system (BESS) containers" width={1600} height={1067} sizes={SERVICE_SIZES} />
                 <h3>Energy Optimization & Management</h3>
                 <p>
                   We use data-driven insights to optimize building performance, integrating
@@ -112,7 +101,7 @@ export default function HomeView() {
               </div>
 
               <div className="service-card">
-                <img src="/photos/feasibility.jpg" alt="Deployment" />
+                <Image src="/photos/feasibility.jpg" alt="Contractor working on a rooftop solar installation" width={1600} height={1200} sizes={SERVICE_SIZES} />
                 <h3>Procurement & Deployment</h3>
                 <p>
                   We oversee solar, storage, and EV charger projects from deal structuring
@@ -122,7 +111,7 @@ export default function HomeView() {
               </div>
 
               <div className="service-card">
-                <img src="/photos/om.jpg" alt="Operations and Maintenance" />
+                <Image src="/photos/om.jpg" alt="Technician inspecting rooftop solar panels for maintenance" width={1200} height={1600} sizes={SERVICE_SIZES} />
                 <h3>Operations & Maintenance</h3>
                 <p>
                   Our technicians provide proactive maintenance and performance monitoring
@@ -132,7 +121,7 @@ export default function HomeView() {
               </div>
 
               <div className="service-card">
-                <img src="/photos/greenroof2.jpg" alt="Green Roof" />
+                <Image src="/photos/greenroof2.jpg" alt="Crew performing green roof maintenance on a green roof in DC" width={1600} height={1200} sizes={SERVICE_SIZES} />
                 <h3>Green Infrastructure & Roof Stewardship</h3>
                 <p>
                   We support long-term management of green infrastructure including green
@@ -148,6 +137,9 @@ export default function HomeView() {
 
       {/* PHOTO BREAK — Batteries */}
       <section id="photo-break" className="photo-break" aria-label="BESS visual">
+        <div className="photo-break__bg-clip" aria-hidden="true">
+          <div className="photo-break__bg" />
+        </div>
         <div className="photo-break__sticky">
           <div className={`photo-break__overlay ${showButton ? "visible" : ""}`}>
             <button
@@ -185,7 +177,7 @@ export default function HomeView() {
             </p>
           </div>
           <div className="about-image">
-            <img src="/photos/greenroof.jpg" alt="Green Roof and Solar Panels" />
+            <Image src="/photos/greenroof.jpg" alt="Green roofs in DC: vegetated roof and rooftop solar panels on a Washington, DC building" width={562} height={1000} sizes={"(max-width: 900px) 100vw, 30vw"} />
           </div>
         </div>
       </section>
@@ -198,7 +190,7 @@ export default function HomeView() {
 
             {/* Project 1 */}
             <div className="project-block">
-              <img src="/photos/smartroof.jpg" alt="SmartRoof Program" />
+              <Image src="/photos/smartroof.jpg" alt="DC Department of General Services SmartRoof rooftop solar project team" width={1600} height={1200} sizes={PROJECT_SIZES} />
               <div className="project-details">
                 <h3>
                   SmartRoof Program,<br />
@@ -227,7 +219,7 @@ export default function HomeView() {
 
             {/* Project 2 */}
             <div className="project-block">
-              <img src="/photos/aacps.jpg" alt="Anne Arundel Schools Solar" />
+              <Image src="/photos/aacps.jpg" alt="Aerial view of an Anne Arundel County public school, site of a rooftop solar project" width={1240} height={616} sizes={PROJECT_SIZES} />
               <div className="project-details">
                 <h3>Anne Arundel County Public Schools (Maryland)</h3>
                 <ul>
@@ -245,7 +237,7 @@ export default function HomeView() {
 
             {/* Project 3 */}
             <div className="project-block">
-              <img src="/photos/wmata.jpg" alt="WMATA Solar Program" />
+              <Image src="/photos/wmata.jpg" alt="WMATA Metro station, part of the Washington Metro solar program" width={1600} height={1067} sizes={PROJECT_SIZES} />
               <div className="project-details">
                 <h3>Solar Program, Washington Metro Transit Authority</h3>
                 <ul>
@@ -261,7 +253,7 @@ export default function HomeView() {
 
             {/* Project 4 */}
             <div className="project-block">
-              <img src="/photos/whitehouse.jpg" alt="White House Solar Challenge" />
+              <Image src="/photos/whitehouse.jpg" alt="Aerial view of the White House and federal buildings in Washington, DC" width={1600} height={1054} sizes={PROJECT_SIZES} />
               <div className="project-details">
                 <h3>
                   White House&apos;s Capital Solar Challenge, General Services Administration,
@@ -373,6 +365,6 @@ export default function HomeView() {
           </div>
         </div>
       )}
-    </main>
+    </>
   );
 }

@@ -14,8 +14,8 @@ const nextConfig: NextConfig = {
             value: [
               "default-src 'self'",
               "script-src 'self' 'unsafe-inline' https://vercel.live",
-              "style-src 'self' 'unsafe-inline' https://fonts.cdnfonts.com",
-              "font-src 'self' https://fonts.cdnfonts.com",
+              "style-src 'self' 'unsafe-inline'",
+              "font-src 'self'",
               "frame-src https://www.google.com",
               "connect-src 'self' https://formspree.io https://vitals.vercel-insights.com",
               "img-src 'self' data: https:",

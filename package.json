@@ -6,21 +6,19 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
     "@vercel/analytics": "^1.5.0",
     "next": "^16.1.6"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3",
     "@previewjs/config": "^7.0.1",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "15.3.4",
-    "previewjs": "^1.0.6",
+    "eslint-config-next": "^16.4.5",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "typescript": "^5"
