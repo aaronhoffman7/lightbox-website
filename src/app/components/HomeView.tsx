@@ -31,6 +31,13 @@ export default function HomeView() {
   const closeModal = () => setActiveModal(null);
   const modal = activeModal ? MODALS[activeModal] : null;
 
+  // center the green roof photo-break so its button fades in
+  const scrollToGreenRoof = () => {
+    document
+      .getElementById("green-roof-break")
+      ?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+
   // prevent rapid/bot resubmission
   const [contactSubmitting, setContactSubmitting] = useState(false);
   const [modalSubmitting, setModalSubmitting] = useState(false);
@@ -145,7 +152,19 @@ export default function HomeView() {
                 </p>
               </div>
 
-              <div className="service-card">
+              <div
+                className="service-card service-card--link"
+                role="link"
+                tabIndex={0}
+                aria-label="Green Infrastructure & Roof Stewardship: go to green roof maintenance"
+                onClick={scrollToGreenRoof}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    scrollToGreenRoof();
+                  }
+                }}
+              >
                 <Image src="/photos/greenroof2.jpg" alt="Crew performing green roof maintenance on a green roof in DC" width={1600} height={1200} sizes={SERVICE_SIZES} />
                 <h3>Green Infrastructure & Roof Stewardship</h3>
                 <p>
@@ -333,6 +352,9 @@ export default function HomeView() {
             <h3 className="map-title">Main Office:</h3>
             <p className="map-address">
               1701 Rhode Island Ave NW, Washington, DC 20036
+            </p>
+            <p className="map-phone">
+              <a href="tel:+17712442855">(771) 244-2855</a>
             </p>
             <iframe
               title="Lightbox Location"

@@ -73,6 +73,7 @@ const structuredData = {
   logo: `${SITE_URL}/photos/path2.jpg`,
   image: `${SITE_URL}${OG_IMAGE.url}`,
   email: "info@lightboxenergy.com",
+  telephone: "+1-771-244-2855",
   description: DESCRIPTION,
   address: {
     "@type": "PostalAddress",
