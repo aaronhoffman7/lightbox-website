@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import ProtectedEmail from "./ProtectedEmail";
 
 const SERVICE_SIZES = "(max-width: 600px) 100vw, (max-width: 768px) 50vw, (max-width: 1100px) 33vw, 20vw";
 const PROJECT_SIZES = "(max-width: 600px) 100vw, 30vw";
@@ -366,7 +367,10 @@ export default function HomeView() {
 
           <div className="contact-form">
             <h2>CONTACT</h2>
-            <p>Email us at info@lightboxenergy.com or use the form below:</p>
+            <p>
+              Email us at <ProtectedEmail user="info" domain="lightboxenergy.com" /> or use
+              the form below:
+            </p>
             <form
               action="https://formspree.io/f/xgvdozdg"
               method="POST"
