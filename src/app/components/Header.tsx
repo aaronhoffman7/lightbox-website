@@ -23,8 +23,10 @@ export default function Header() {
         <Link href="#top" scroll={true} className="header-logo">
           <Image
             src="/photos/path2.jpg"
-            alt="Lightbox Logo"
+            alt="Lightbox Energy logo"
             fill
+            sizes="220px"
+            loading="eager"
             style={{ objectFit: "contain" }}
           />
         </Link>

@@ -308,6 +308,10 @@ p {
   position: fixed;
   inset: 0;
   background-image: url("/photos/batteries1.webp");
+  background-image: image-set(
+    url("/photos/batteries1.avif") type("image/avif"),
+    url("/photos/batteries1.webp") type("image/webp")
+  );
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -315,6 +319,10 @@ p {
 
 .photo-break--green-roof .photo-break__bg {
   background-image: url("/photos/greenroof3.webp");
+  background-image: image-set(
+    url("/photos/greenroof3.avif") type("image/avif"),
+    url("/photos/greenroof3.webp") type("image/webp")
+  );
   background-position: center 60%;
 }
 

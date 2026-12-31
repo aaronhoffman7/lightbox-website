@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
   // Don't advertise the framework to scanners
   poweredByHeader: false,
   images: {
+    // AVIF is smaller than WebP; browsers without it still get WebP
+    formats: ["image/avif", "image/webp"],
     // The image optimizer may only process our own photos
     localPatterns: [{ pathname: "/photos/**", search: "" }],
   },
